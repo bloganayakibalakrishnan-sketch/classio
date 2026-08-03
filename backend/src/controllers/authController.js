@@ -121,3 +121,62 @@ export const updateUserProfile = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+export const seedDatabaseController = async (req, res) => {
+  try {
+    const Course = (await import('../models/Course.js')).default;
+    
+    // Clear existing data
+    await User.deleteMany();
+    await Course.deleteMany();
+
+    // Create Admin
+    const admin = await User.create({
+      name: 'Admin User',
+      email: 'admin@classio.com',
+      password: 'password123',
+      role: 'Admin',
+      isVerified: true
+    });
+
+    // Create Instructor
+    const instructor = await User.create({
+      name: 'John Instructor',
+      email: 'instructor@classio.com',
+      password: 'password123',
+      role: 'Instructor',
+      isVerified: true
+    });
+
+    // Create Student
+    const student = await User.create({
+      name: 'Jane Student',
+      email: 'student@classio.com',
+      password: 'password123',
+      role: 'Student',
+      isVerified: true
+    });
+
+    // Create sample course
+    await Course.create({
+      title: 'Introduction to React',
+      description: 'Learn the basics of modern React including Hooks and Context API.',
+      instructor: instructor._id,
+      content: [
+        { title: 'Welcome to React', type: 'video', url: 'https://example.com/video1' },
+      ]
+    });
+
+    res.status(200).json({
+      message: 'Database seeded successfully via API!',
+      accounts: {
+        admin: admin.email,
+        instructor: instructor.email,
+        student: student.email
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+

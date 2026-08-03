@@ -18,17 +18,31 @@ const app = express();
 
 if (process.env.NODE_ENV === 'production') {
   app.set('trust proxy', 1);
+  
 }
 
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  'https://classio-lilac.vercel.app',
+  'http://localhost:5173',
+].filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like mobile apps or curl)
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
 }));
 app.use(express.json());
 app.use(cookieParser());
 
 // Database connection
-mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/classio')
+mongoose.connect(process.env.MONGO_URI || 'mongodb+srv://classio-user:Password123@classio-cluster.za0mpvg.mongodb.net/?appName=Classio-cluster')
   .then(() => console.log('MongoDB connected'))
   .catch((err) => console.error('MongoDB connection error:', err));
 

@@ -9,6 +9,8 @@ node_modules/
 **/.env.test.local
 **/.env.production.local
 .env
+# Allow frontend production env (public API URL only, no secrets)
+!frontend/.env.production
 
 # Logs
 npm-debug.log*

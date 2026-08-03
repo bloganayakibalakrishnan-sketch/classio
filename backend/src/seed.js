@@ -7,7 +7,7 @@ dotenv.config();
 
 const seedDatabase = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/classio');
+    await mongoose.connect(process.env.MONGO_URI || 'mongodb+srv://classio-user:Password123@classio-cluster.za0mpvg.mongodb.net/?appName=Classio-cluster');
     
     // Clear existing data
     await User.deleteMany();
